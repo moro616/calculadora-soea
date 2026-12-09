@@ -628,7 +628,6 @@ footer{margin-top:28px;text-align:center}
         <ul>
           <li>Si las sumas NR llevan obra social y cuota sindical: el comunicado no lo informa (opción configurable).</li>
           <li>Divisor del valor hora y conceptos que lo integran: no publicados en el comunicado.</li>
-          <li>Tope ANSES de diciembre: aún no publicado; se usa el de noviembre.</li>
           <li>Si las sumas NR de julio a noviembre entran en el aguinaldo: el comunicado no lo informa. No cambia el aguinaldo estimado (se toma diciembre, que es todo remunerativo); la estimación de Ganancias las incluye en el prorrateo de 13 sueldos.</li>
           <li>Seguro de sepelio en Ganancias: se toma como deducible junto con los aportes; según cómo lo informe tu empleador puede tener tope.</li>
           <li>Tratamiento de horas extra y feriados en Ganancias: se consideran gravados.</li>
@@ -644,7 +643,7 @@ footer{margin-top:28px;text-align:center}
           <li>Escala salarial SOEA San Lorenzo 2026 (jul–dic), CCT 391/04: básicos, adicionales, presentismo y cuotas de retención.</li>
           <li><a href="https://www.afip.gob.ar/gananciasYBienes/ganancias/personas-humanas-sucesiones-indivisas/deducciones/documentos/Deducciones-personales-art-30-jul-dic-2026.pdf" target="_blank" rel="noopener">ARCA · Deducciones personales art. 30, jul–dic 2026</a>.</li>
           <li><a href="https://www.afip.gob.ar/gananciasYBienes/ganancias/personas-humanas-sucesiones-indivisas/declaracion-jurada/documentos/Tabla-Art-94-LIG-per-jul-a-dic-2026.pdf" target="_blank" rel="noopener">ARCA · Escala art. 94, jul–dic 2026</a>.</li>
-          <li>ANSES · base imponible máxima: Res. 186/2026 (jul), 232/2026 (ago), 257/2026 (sep), 284/2026 (oct), 304/2026 (nov).</li>
+          <li>ANSES · base imponible máxima: Res. 186/2026 (jul), 232/2026 (ago), 257/2026 (sep), 284/2026 (oct), 304/2026 (nov), 327/2026 (dic).</li>
           <li>Clima: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.</li>
         </ul>
       </div>
@@ -938,7 +937,7 @@ cargarClima(); setInterval(cargarClima, 30*60*1000);
 /* ---------- Actualizaciones ----------
    APP_VERSION debe coincidir con version.json (lo controla tests/motor.test.js).
    Al publicar cambios: subir el número en los tres lugares (acá, version.json y sw.js). */
-const APP_VERSION = "2026.11.04";
+const APP_VERSION = "2026.12.09";
 const upd = $("upd");
 let swReg = null, recargando = false;
 function mostrarUpd(){ upd.classList.add("on"); }

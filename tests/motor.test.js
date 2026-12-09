@@ -150,11 +150,13 @@ check("coma decimal válida", M.calcular({ he50: "2,5" }).ok);
   check("cambio categoría limpio", f.neto === f2.neto && f.neto !== a.neto && f.basRem === M.CONF_JUN.F);
 }
 
-/* 11b. Tope ANSES de noviembre (Res. 304/2026) y diciembre pendiente */
+/* 11b. Topes ANSES de noviembre (Res. 304/2026) y diciembre (Res. 327/2026) */
 check("tope nov Res. 304/2026", M.TOPE.nov === 4861685.38);
 check("tope nov = oct × 1,0193", near(M.TOPE.oct * 1.0193, M.TOPE.nov, 0.01));
 check("nov no pendiente", !M.calcular({ mes: "nov" }).topePendiente);
-check("dic pendiente", M.calcular({ mes: "dic" }).topePendiente);
+check("tope dic Res. 327/2026", M.TOPE.dic === 4967183.95);
+check("tope dic = nov × 1,0217", near(M.TOPE.nov * 1.0217, M.TOPE.dic, 0.01));
+check("dic no pendiente", !M.calcular({ mes: "dic" }).topePendiente);
 
 /* 11c. Aguinaldo (solo diciembre) */
 {

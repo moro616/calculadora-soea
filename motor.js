@@ -42,9 +42,9 @@
     sep: 4691748.47, // Res. ANSES 257/2026
     oct: 4769631.49, // Res. ANSES 284/2026
     nov: 4861685.38, // Res. ANSES 304/2026 (BO 28/10/2026, movilidad 1,93%)
-    dic: 4861685.38  // pendiente de publicación: se usa el de noviembre
+    dic: 4967183.95  // Res. ANSES 327/2026 (BO 01/12/2026, movilidad 2,17%)
   };
-  const TOPE_PENDIENTE = { dic: true };
+  const TOPE_PENDIENTE = {};
 
   /* ---------- Ganancias 2026 (ARCA, valores anuales a diciembre) ---------- */
   const GAN = {
