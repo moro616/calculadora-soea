@@ -2,7 +2,7 @@
    Estrategia: primero red (revalidando, para recibir siempre la escala actualizada); si falla usa la copia guardada.
    Al publicar una versión nueva, cambiar VERSION (igual que APP_VERSION en index.html y version.json):
    así el navegador detecta el cambio y la app muestra el botón "Actualizar". */
-const VERSION = "2026.12.09";
+const VERSION = "2026.12.14";
 const CACHE = "sueldo-aceitero-" + VERSION;
 const APP = ["./", "index.html", "motor.js", "metricslab.jpg", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/logo-gota.png"];
