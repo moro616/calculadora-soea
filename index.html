@@ -386,7 +386,8 @@ details.adv > div{margin-top:12px}
 .nov .tx b{color:var(--tinta)}
 .nov .mnt{font-family:"Sora";font-weight:800;font-size:1.35rem;color:var(--tinta);margin-top:6px}
 .nov .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.nov .btn3d{min-width:0;flex:1 1 auto;padding:11px 14px;font-size:.88rem}
+.nov .btn3d{min-width:0;flex:1 1 auto;padding:11px 14px;font-size:.88rem;background:linear-gradient(180deg,#3d8bff,#1a4fd1);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 5px 0 #0d2f80}
+.nov .btn3d:active{box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 1px 0 #0d2f80}
 .modal .gr{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:4px}
 .modal .gr td{padding:9px 10px;border-bottom:1px solid var(--linea)}
 .modal .gr td:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
@@ -1061,7 +1062,7 @@ cargarClima(); setInterval(cargarClima, 30*60*1000);
 /* ---------- Actualizaciones ----------
    APP_VERSION debe coincidir con version.json (lo controla tests/motor.test.js).
    Al publicar cambios: subir el número en los tres lugares (acá, version.json y sw.js). */
-const APP_VERSION = "2026.12.17";
+const APP_VERSION = "2026.12.17b";
 const upd = $("upd");
 let swReg = null, recargando = false;
 function mostrarUpd(){ upd.classList.add("on"); }
