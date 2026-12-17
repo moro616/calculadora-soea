@@ -375,6 +375,28 @@ details.adv > div{margin-top:12px}
 .modal ol b{color:var(--tinta)}
 .modal .btn3d{margin-top:16px;width:100%;background:linear-gradient(180deg,#3d8bff,#1a4fd1);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 5px 0 #0d2f80}
 
+
+/* ===== Noticia importante (Gratificación anual) ===== */
+.nov{display:none;position:relative;z-index:2;margin:0 0 18px;padding:16px 16px 16px 18px;border-radius:var(--r);color:var(--tinta);
+  background:linear-gradient(180deg,var(--card),var(--card-2));border:1px solid var(--linea);border-left:6px solid var(--rojo);box-shadow:var(--sombra-card);animation:up .3s ease}
+.nov.on{display:block}
+.nov .tag{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--rojo);border-radius:999px;padding:3px 10px}
+.nov .tt{font-family:"Sora";font-weight:800;font-size:1.08rem;margin-top:8px;line-height:1.2}
+.nov .tx{font-size:.88rem;color:var(--gris);margin-top:6px;line-height:1.45}
+.nov .tx b{color:var(--tinta)}
+.nov .mnt{font-family:"Sora";font-weight:800;font-size:1.35rem;color:var(--tinta);margin-top:6px}
+.nov .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.nov .btn3d{min-width:0;flex:1 1 auto;padding:11px 14px;font-size:.88rem}
+.modal .gr{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:4px}
+.modal .gr td{padding:9px 10px;border-bottom:1px solid var(--linea)}
+.modal .gr td:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.modal .gr tr.mia td{background:rgba(47,123,255,.12)}
+.modal .gr tr.mia td:first-child{font-weight:800}
+.modal .gtag{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--rojo);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.modal .gcuo{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--card-2);border:1px solid var(--linea);font-size:.9rem;line-height:1.45}
+.modal .gsrc{margin-top:10px;font-size:.74rem;color:var(--gris-2);line-height:1.4}
+#novModal{align-items:center}
+
 /* ===== Footer ===== */
 footer{margin-top:28px;text-align:center}
 .ft{max-width:520px;margin:0 auto;padding:22px 18px 20px;border-radius:22px;
@@ -422,7 +444,7 @@ footer{margin-top:28px;text-align:center}
   @page{margin:14mm}
   *{animation:none!important;transition:none!important}
   body{background:#fff!important;color:#000}
-  body::before,header.hero,.col-form,main > .info,.app-card,footer,.mbar,.upd,.modal,.acts,.col-res .info{display:none!important}
+  body::before,header.hero,.col-form,main > .info,.app-card,footer,.mbar,.upd,.modal,.nov,.acts,.col-res .info{display:none!important}
   .wrap{margin:0;padding:0;max-width:none}
   .grid-main{display:block}
   .col-res{position:static;max-height:none;overflow:visible;padding:0;margin:0}
@@ -465,6 +487,14 @@ footer{margin-top:28px;text-align:center}
 </header>
 
 <main class="wrap">
+  <section class="nov" id="nov" aria-labelledby="novTit">
+    <span class="tag">Importante</span>
+    <div class="tt" id="novTit">Gratificación anual del SOEA</div>
+    <div class="tx">Categoría <b id="novCat">C</b>, según el comunicado del sindicato:</div>
+    <div class="mnt" id="novMonto">$ 0</div>
+    <div class="tx">Se paga en <b>dos cuotas: 10 de enero y 10 de febrero</b>.</div>
+    <div class="row"><button type="button" class="btn3d" id="novVer">Ver todas las categorías</button></div>
+  </section>
   <div class="grid-main">
     <div class="col-form">
 
@@ -715,6 +745,17 @@ footer{margin-top:28px;text-align:center}
     <h3 id="insTit">Instalar en tu celu</h3>
     <div id="insPasos"></div>
     <button type="button" class="btn3d" id="insCerrar">Entendido</button>
+  </div>
+</div>
+
+<div class="modal" id="novModal" role="dialog" aria-modal="true" aria-labelledby="novMTit">
+  <div class="box">
+    <span class="gtag">Importante</span>
+    <h3 id="novMTit">Gratificación anual</h3>
+    <table class="gr" id="novTabla"></table>
+    <div class="gcuo">Pagadera en <b>dos cuotas</b>: <b>10 de enero</b> y <b>10 de febrero</b>.</div>
+    <div class="gsrc">Fuente: comunicado del SOEA San Lorenzo (Comisión directiva y cuerpo de delegados paritarios). Tu categoría está resaltada.</div>
+    <button type="button" class="btn3d" id="novCerrar">Entendido</button>
   </div>
 </div>
 
@@ -1020,7 +1061,7 @@ cargarClima(); setInterval(cargarClima, 30*60*1000);
 /* ---------- Actualizaciones ----------
    APP_VERSION debe coincidir con version.json (lo controla tests/motor.test.js).
    Al publicar cambios: subir el número en los tres lugares (acá, version.json y sw.js). */
-const APP_VERSION = "2026.12.14";
+const APP_VERSION = "2026.12.17";
 const upd = $("upd");
 let swReg = null, recargando = false;
 function mostrarUpd(){ upd.classList.add("on"); }
@@ -1090,6 +1131,31 @@ $("insBtn").addEventListener("click", instalar);
 insMini.addEventListener("click", instalar);
 $("insCerrar").addEventListener("click", () => modal.classList.remove("on"));
 modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("on"); });
+
+/* ---------- Noticia importante: Gratificación anual ---------- */
+const GRAT = {id:"grat-anual-2027", hasta:new Date(2027,1,11), montos:{A:2260020,B:2485788,C:2712028,D:3163907,E:3844389,F:4183591}};
+const nov = $("nov"), novModal = $("novModal");
+const pesos = n => "$ " + n.toLocaleString("es-AR");
+function pintarNov(){
+  const c = GRAT.montos[S.cat] ? S.cat : "A";
+  $("novCat").textContent = c;
+  $("novMonto").textContent = pesos(GRAT.montos[c]);
+  $("novTabla").innerHTML = Object.keys(GRAT.montos).map(k =>
+    `<tr${k===c?' class="mia"':''}><td>Categoría ${k}</td><td>${pesos(GRAT.montos[k])}</td></tr>`).join("");
+}
+function abrirNov(){ pintarNov(); novModal.classList.add("on"); $("novCerrar").focus(); }
+function cerrarNov(){ novModal.classList.remove("on"); try{ localStorage.setItem("soea_nov_visto", GRAT.id); }catch(_){} }
+if (new Date() < GRAT.hasta) {
+  nov.classList.add("on"); pintarNov();
+  let visto = null; try{ visto = localStorage.getItem("soea_nov_visto"); }catch(_){}
+  if (visto !== GRAT.id) setTimeout(abrirNov, 400);
+}
+$("novVer").addEventListener("click", () => { abrirNov(); try{ gtag("event","ver_gratificacion"); }catch(_){} });
+$("novCerrar").addEventListener("click", cerrarNov);
+novModal.addEventListener("click", e => { if (e.target === novModal) cerrarNov(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && novModal.classList.contains("on")) cerrarNov(); });
+$("k-cat").addEventListener("click", () => setTimeout(pintarNov, 0));
+$("k-cat").addEventListener("keydown", () => setTimeout(pintarNov, 0));
 
 sync();
 })();
